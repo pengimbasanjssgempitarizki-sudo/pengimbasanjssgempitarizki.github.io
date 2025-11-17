@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asesmen Sumatif Akhir Semester - Informatika</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --success-color: #2ecc71;
+            --warning-color: #f39c12;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1rem;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo {
+            width: 80px;
+            height: auto;
+            background-color: white;
+            border-radius: 5px;
+            padding: 5px;
+        }
+        
+        .school-info {
+            text-align: center;
+            flex-grow: 1;
+        }
+        
+        .school-info h1 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+        
+        .school-info h2 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+        
+        .assessment-info {
+            background-color: var(--secondary-color);
+            padding: 1rem;
+            color: white;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .student-info {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        
+        .reading {
+            background-color: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .reading-title {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 10px;
+            margin-bottom: 1rem;
+        }
+        
+        .question {
+            margin-bottom: 2rem;
+            padding: 1rem;
+            border-left: 4px solid var(--secondary-color);
+            background-color: #f9f9f9;
+        }
+        
+        .question-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: var(--dark-color);
+        }
+        
+        .options {
+            margin-left: 20px;
+        }
+        
+        .option {
+            margin-bottom: 8px;
+        }
+        
+        .matching-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .matching-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .matching-label {
+            font-weight: bold;
+            margin-right: 10px;
+            min-width: 30px;
+        }
+        
+        .matching-select {
+            flex-grow: 1;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        
+        .sorting-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        
+        .sorting-table th, .sorting-table td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+        
+        .sorting-table th {
+            background-color: var(--light-color);
+        }
+        
+        .answer-input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+        
+        .answer-textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: #2980b9;
+        }
+        
+        .btn-submit {
+            background-color: var(--success-color);
+            font-size: 1.2rem;
+            padding: 12px 30px;
+            display: block;
+            margin: 2rem auto;
+        }
+        
+        .btn-submit:hover {
+            background-color: #27ae60;
+        }
+        
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .timer {
+            background-color: var(--warning-color);
+            color: white;
+            padding: 10px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .logo-container {
+                justify-content: center;
+                margin-bottom: 15px;
+            }
+            
+            .matching-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo-container">
+                <div class="logo">Logo 1</div>
+                <div class="logo">Logo 2</div>
+            </div>
+            <div class="school-info">
+                <h1>PEMERINTAH DAERAH DAERAH ISTIMEWA YOGYAKARTA</h1>
+                <h2>SMAN 2 PLAYEN</h2>
+                <p>Alamat: Jalan Wonosari- Jogja Km. 4,4, Plembon Kidul, Logandeng, Playen, Gunungkidul</p>
+            </div>
+            <div class="logo-container">
+                <div class="logo">Logo 3</div>
+            </div>
+        </div>
+    </header>
+    
+    <div class="timer" id="timer">
+        Waktu Tersisa: <span id="time">90:00</span>
+    </div>
+    
+    <div class="assessment-info">
+        <h2>ASESMEN SUMATIF AKHIR SEMESTER</h2>
+        <p>TAHUN PELAJARAN 2025/2026</p>
+        <p>Mata Pelajaran: Informatika | Kelas: XA - XG</p>
+        <p>Hari/Tanggal: Selasa, 2 Desember 2025 | Waktu: 07:30 - 09:00</p>
+    </div>
+    
+    <div class="container">
+        <div class="student-info">
+            <h3>Data Peserta</h3>
+            <div class="form-group">
+                <label for="nama">Nama:</label>
+                <input type="text" id="nama" name="nama">
+            </div>
+            <div class="form-group">
+                <label for="kelas">Kelas:</label>
+                <input type="text" id="kelas" name="kelas">
+            </div>
+            <div class="form-group">
+                <label for="nomor">Nomor:</label>
+                <input type="text" id="nomor" name="nomor">
+            </div>
+        </div>
+        
+        <!-- BACAAN 1 -->
+        <div class="reading">
+            <h2 class="reading-title">BACAAN 1: Keterampilan Generik dalam Pembuatan Presentasi</h2>
+            <p>Sebuah kelompok siswa terdiri dari 4 orang (Andi, Budi, Citra, dan Dedi) mendapat tugas membuat presentasi tentang "Sejarah Perkembangan Komputer". Mereka membagi tugas sebagai berikut:</p>
+            <ol>
+                <li>Andi: Ketua kelompok dan penulis naskah</li>
+                <li>Budi: Pengumpul gambar dan video</li>
+                <li>Citra: Desainer slide presentasi</li>
+                <li>Dedi: Presenter</li>
+            </ol>
+            <p>Mereka berencana membuat presentasi selama 3 hari dengan jadwal:</p>
+            <ul>
+                <li>Hari 1: Perencanaan dan pengumpulan materi</li>
+                <li>Hari 2: Pembuatan slide presentasi</li>
+                <li>Hari 3: Latihan presentasi dan revisi</li>
+            </ul>
+            
+            <!-- Soal 1 -->
+            <div class="question">
+                <div class="question-title">Soal 1: Pilihan Ganda</div>
+                <p>Berdasarkan studi kasus di atas, manakah pernyataan yang BENAR tentang keterampilan generik?</p>
+                <div class="options">
+                    <div class="option">
+                        <input type="checkbox" id="option1a" name="soal1">
+                        <label for="option1a">A. Pembagian tugas sesuai keahlian merupakan contoh kolaborasi</label>
+                    </div>
+                    <div class="option">
+                        <input type="checkbox" id="option1b" name="soal1">
+                        <label for="option1b">B. Andi sebagai ketua kelompok bertanggung jawab atas perencanaan</label>
+                    </div>
+                    <div class="option">
+                        <input type="checkbox" id="option1c" name="soal1">
+                        <label for="option1c">C. Presentasi yang dibuat hanya perlu fokus pada tampilan visual</label>
+                    </div>
+                    <div class="option">
+                        <input type="checkbox" id="option1d" name="soal1">
+                        <label for="option1d">D. Dedi sebagai presenter termasuk dalam mengkomunikasikan hasil</label>
+                    </div>
+                    <div class="option">
+                        <input type="checkbox" id="option1e" name="soal1">
+                        <label for="option1e">E. Membuat jadwal pengerjaan termasuk dalam perencanaan kerja</label>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Soal 2 -->
+            <div class="question">
+                <div class="question-title">Soal 2: Uraian Singkat</div>
+                <p>Jelaskan dua dari tujuh aspek praktik lintas bidang informatika yang diterapkan dalam pembuatan presentasi tersebut! Berikan contoh sederhana untuk masing-masing aspek!</p>
+                <div class="form-group">
+                    <label for="aspek1">Aspek 1:</label>
+                    <input type="text" id="aspek1" class="answer-input" placeholder="Masukkan aspek pertama">
+                </div>
+                <div class="form-group">
+                    <label for="contoh1">Contoh:</label>
+                    <textarea id="contoh1" class="answer-textarea" placeholder="Berikan contoh untuk aspek pertama"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="aspek2">Aspek 2:</label>
+                    <input type="text" id="aspek2" class="answer-input" placeholder="Masukkan aspek kedua">
+                </div>
+                <div class="form-group">
+                    <label for="contoh2">Contoh:</label>
+                    <textarea id="contoh2" class="answer-textarea" placeholder="Berikan contoh untuk aspek kedua"></textarea>
+                </div>
+            </div>
+        </div>
+        
+        <!-- BACAAN 2 -->
+        <div class="reading">
+            <h2 class="reading-title">BACAAN 2: Berpikir Komputasional dalam Kehidupan Sehari-hari</h2>
+            <p>Perhatikan kegiatan berikut:</p>
+            <ol>
+                <li><strong>Menumpuk piring</strong> di restoran: piring yang terakhir ditaruh akan diambil pertama</li>
+                <li><strong>Antrian di loket</strong> tiket: orang yang datang pertama akan dilayani pertama</li>
+                <li><strong>Tombol undo/redo</strong> di aplikasi: aksi terakhir yang dilakukan dapat dibatalkan</li>
+                <li><strong>Daftar belanja</strong> di toko: menyimpan barang-barang yang akan dibeli.</li>
+            </ol>
+            
+            <!-- Soal 3 -->
+            <div class="question">
+                <div class="question-title">Soal 3: Menjodohkan</div>
+                <p>Pasangkan kegiatan berikut dengan struktur data yang sesuai!</p>
+                <div class="matching-container">
+                    <div>
+                        <h3>Kegiatan:</h3>
+                        <div class="matching-item">
+                            <div class="matching-label">A.</div>
+                            <div>Menumpuk piring</div>
+                        </div>
+                        <div class="matching-item">
+                            <div class="matching-label">B.</div>
+                            <div>Antrian di loket tiket</div>
+                        </div>
+                        <div class="matching-item">
+                            <div class="matching-label">C.</div>
+                            <div>Tombol undo/redo</div>
+                        </div>
+                        <div class="matching-item">
+                            <div class="matching-label">D.</div>
+                            <div>Daftar belanja</div>
+                        </div>
+                    </div>
+                    <div>
+                        <h3>Struktur Data:</h3>
+                        <div class="matching-item">
+                            <div class="matching-label">1.</div>
+                            <div>Stack (Prinsip: Last In First Out - LIFO)</div>
+                        </div>
+                        <div class="matching-item">
+                            <div class="matching-label">2.</div>
+                            <div>Queue (Prinsip: First In First Out - FIFO)</div>
+                        </div>
+                        <div class="matching-item">
+                            <div class="matching-label">3.</div>
+                            <div>Array (Prinsip: Penyimpanan data dalam indeks)</div>
+                        </div>
+                    </div>
+                </div>
+                <p>Pasangkan dengan memilih jawaban yang tepat:</p>
+                <div class="form-group">
+                    <label for="matchA">A. Menumpuk piring:</label>
+                    <select id="matchA" class="matching-select">
+                        <option value="">Pilih Struktur Data</option>
+                        <option value="1">Stack</option>
+                        <option value="2">Queue</option>
+                        <option value="3">Array</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="matchB">B. Antrian di loket tiket:</label>
+                    <select id="matchB" class="matching-select">
+                        <option value="">Pilih Struktur Data</option>
+                        <option value="1">Stack</option>
+                        <option value="2">Queue</option>
+                        <option value="3">Array</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="matchC">C. Tombol undo/redo:</label>
+                    <select id="matchC" class="matching-select">
+                        <option value="">Pilih Struktur Data</option>
+                        <option value="1">Stack</option>
+                        <option value="2">Queue</option>
+                        <option value="3">Array</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="matchD">D. Daftar belanja:</label>
+                    <select id="matchD" class="matching-select">
+                        <option value="">Pilih Struktur Data</option>
+                        <option value="1">Stack</option>
+                        <option value="2">Queue</option>
+                        <option value="3">Array</option>
+                    </select>
+                </div>
+            </div>
+            
+            <!-- Soal 4 -->
+            <div class="question">
+                <div class="question-title">Soal 4: Analisis Sorting Sederhana</div>
+                <p>Diberikan data nilai ulangan: [70, 85, 60, 90, 75]</p>
+                
+                <div class="form-group">
+                    <label for="soal4a">a. Urutkan data tersebut dari terkecil ke terbesar menggunakan Insertion Sort! Tunjukkan 3 iterasi pertama!</label>
+                    <div class="form-group">
+                        <label for="iterasi1">Iterasi 1:</label>
+                        <input type="text" id="iterasi1" class="answer-input" placeholder="Masukkan hasil iterasi 1">
+                    </div>
+                    <div class="form-group">
+                        <label for="iterasi2">Iterasi 2:</label>
+                        <input type="text" id="iterasi2" class="answer-input" placeholder="Masukkan hasil iterasi 2">
+                    </div>
+                    <div class="form-group">
+                        <label for="iterasi3">Iterasi 3:</label>
+                        <input type="text" id="iterasi3" class="answer-input" placeholder="Masukkan hasil iterasi 3">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="soal4b">b. Berapa jumlah perbandingan yang dilakukan pada 3 iterasi pertama?</label>
+                    <input type="text" id="soal4b" class="answer-input" placeholder="Masukkan jumlah perbandingan">
+                </div>
+                
+                <div class="form-group">
+                    <label for="soal4c">c. Jika data sudah terurut [60, 70, 75, 85, 90], berapa kali perbandingan yang dibutuhkan untuk mencari nilai 75 menggunakan Linear Search?</label>
+                    <input type="text" id="soal4c" class="answer-input" placeholder="Masukkan jumlah perbandingan">
+                </div>
+            </div>
+        </div>
+        
+        <!-- BACAAN 3 -->
+        <div class="reading">
+            <h2 class="reading-title">BACAAN 3: Integrasi Aplikasi Perkantoran</h2>
+            <p>Bu Sari, guru kelas X, ingin membuat sertifikat untuk 30 siswa yang mengikuti lomba. Data nama siswa dan juara sudah tersedia di file Excel. Ibu Sari juga ingin membuat laporan yang berisi grafik nilai siswa.</p>
+            
+            <!-- Soal 5 -->
+            <div class="question">
+                <div class="question-title">Soal 5: Uraian Singkat</div>
+                <p>Jelaskan cara yang efektif untuk:</p>
+                
+                <div class="form-group">
+                    <label for="soal5a">a. Membuat 30 sertifikat menggunakan data dari Excel</label>
+                    <textarea id="soal5a" class="answer-textarea" placeholder="Jelaskan teknik dan alasan"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="soal5b">b. Menyisipkan grafik dari Excel ke Word yang bisa update otomatis</label>
+                    <textarea id="soal5b" class="answer-textarea" placeholder="Jelaskan teknik dan alasan"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="soal5c">c. Membuat daftar isi otomatis di dokumen laporan</label>
+                    <textarea id="soal5c" class="answer-textarea" placeholder="Jelaskan teknik dan alasan"></textarea>
+                </div>
+            </div>
+        </div>
+        
+        <!-- BACAAN 4 -->
+        <div class="reading">
+            <h2 class="reading-title">BACAAN 4: Sistem Komputer Sederhana</h2>
+            <p>Diberikan mesin konseptual dengan:</p>
+            <ul>
+                <li>Memori: M1, M2, M3</li>
+                <li>Register: R1, R2</li>
+                <li>Instruksi: LOAD, ADD, STORE</li>
+            </ul>
+            <p>Data: M1 = 10, M2 = 5, M3 = 0</p>
+            <p>Program:</p>
+            <ol>
+                <li>LOAD R1, [M1]</li>
+                <li>LOAD R2, [M2]</li>
+                <li>ADD R1, R1, R2</li>
+                <li>STORE [M3], R1</li>
+            </ol>
+            
+            <!-- Soal 6 -->
+            <div class="question">
+                <div class="question-title">Soal 6: Simulasi Sederhana</div>
+                
+                <div class="form-group">
+                    <label for="soal6a">a. Buat tabel yang menunjukkan nilai register dan memori setelah setiap instruksi!</label>
+                    <table class="sorting-table">
+                        <thead>
+                            <tr>
+                                <th>Instruksi</th>
+                                <th>R1</th>
+                                <th>R2</th>
+                                <th>M3</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>LOAD R1, [M1]</td>
+                                <td><input type="text" class="answer-input" style="width: 80px;"></td>
+                                <td><input type="text" class="answer-input" style="width: 80px;"></td>
+                                <td><input type="text" class="answer-input" style="width: 80px;"></td>
+                            </tr>
+                            <tr>
+                                <td>LOAD R2, [M2]</td>
+                                <td><input type="text" class="answer-input" style="width: 80px;"></td>
+                                <td><input type="text" class="answer-input" style="width: 80px;"></td>
+                                <td><input type="text" class="answer-input" style="width: 80px;"></td>
+                            </tr>
+                            <tr>
+                                <td>ADD R1, R1, R2</td>
+                                <td><input type="text" class="answer-input" style="width: 80px;"></td>
+                                <td><input type="text" class="answer-input" style="width: 80px;"></td>
+                                <td><input type="text" class="answer-input" style="width: 80px;"></td>
+                            </tr>
+                            <tr>
+                                <td>STORE [M3], R1</td>
+                                <td><input type="text" class="answer-input" style="width: 80px;"></td>
+                                <td><input type="text" class="answer-input" style="width: 80px;"></td>
+                                <td><input type="text" class="answer-input" style="width: 80px;"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="form-group">
+                    <label for="soal6b">b. Berapa nilai akhir di M3?</label>
+                    <input type="text" id="soal6b" class="answer-input" placeholder="Masukkan nilai akhir M3">
+                </div>
+                
+                <div class="form-group">
+                    <label for="soal6c">c. Jelaskan dengan kata-kata sederhana:</label>
+                    <div class="form-group">
+                        <label for="controlUnit">- Apa fungsi Control Unit?</label>
+                        <textarea id="controlUnit" class="answer-textarea" placeholder="Jelaskan fungsi Control Unit"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="alu">- Apa fungsi ALU?</label>
+                        <textarea id="alu" class="answer-textarea" placeholder="Jelaskan fungsi ALU"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="memory">- Mengapa data perlu disimpan di memori utama?</label>
+                        <textarea id="memory" class="answer-textarea" placeholder="Jelaskan alasan data disimpan di memori utama"></textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <button class="btn btn-submit" id="submitBtn">Kumpulkan Jawaban</button>
+    </div>
+    
+    <footer>
+        <p>Playen, 17 November 2025</p>
+        <p>Guru Mata Pelajaran Informatika</p>
+        <p>Gempita Rizki Ramadhan, S.Kom</p>
+    </footer>
+
+    <script>
+        // Timer countdown
+        let totalSeconds = 90 * 60; // 90 minutes in seconds
+        const timerElement = document.getElementById('time');
+        
+        function updateTimer() {
+            const minutes = Math.floor(totalSeconds / 60);
+            const seconds = totalSeconds % 60;
+            
+            timerElement.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            
+            if (totalSeconds <= 0) {
+                clearInterval(timerInterval);
+                alert('Waktu telah habis! Jawaban akan dikumpulkan otomatis.');
+                submitAnswers();
+            } else {
+                totalSeconds--;
+            }
+        }
+        
+        const timerInterval = setInterval(updateTimer, 1000);
+        
+        // Submit button functionality
+        document.getElementById('submitBtn').addEventListener('click', function() {
+            if (confirm('Apakah Anda yakin ingin mengumpulkan jawaban?')) {
+                submitAnswers();
+            }
+        });
+        
+        function submitAnswers() {
+            // In a real implementation, this would send data to a server
+            alert('Jawaban telah dikumpulkan! Terima kasih.');
+            // Disable all form elements to prevent further changes
+            const formElements = document.querySelectorAll('input, textarea, select');
+            formElements.forEach(element => {
+                element.disabled = true;
+            });
+            document.getElementById('submitBtn').disabled = true;
+            clearInterval(timerInterval);
+        }
+        
+        // Auto-save functionality (local storage)
+        function autoSave() {
+            const formData = {};
+            const inputs = document.querySelectorAll('input, textarea, select');
+            
+            inputs.forEach(input => {
+                if (input.type === 'checkbox') {
+                    formData[input.id] = input.checked;
+                } else {
+                    formData[input.id] = input.value;
+                }
+            });
+            
+            localStorage.setItem('assessmentAnswers', JSON.stringify(formData));
+        }
+        
+        function loadSavedData() {
+            const savedData = localStorage.getItem('assessmentAnswers');
+            if (savedData) {
+                const formData = JSON.parse(savedData);
+                
+                for (const id in formData) {
+                    const element = document.getElementById(id);
+                    if (element) {
+                        if (element.type === 'checkbox') {
+                            element.checked = formData[id];
+                        } else {
+                            element.value = formData[id];
+                        }
+                    }
+                }
+            }
+        }
+        
+        // Set up auto-save listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            loadSavedData();
+            
+            const inputs = document.querySelectorAll('input, textarea, select');
+            inputs.forEach(input => {
+                input.addEventListener('input', autoSave);
+                input.addEventListener('change', autoSave);
+            });
+        });
+    </script>
+</body>
+</html>
